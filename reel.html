@@ -1,0 +1,448 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Proposal</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #ffe6e6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    h1 {
+        font-size: 2rem;
+        color: #ff3366;
+    }
+    p {
+        font-size: 1rem;
+        color: #333;
+    }
+    .btn-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    #yesBtn {
+        background-color: #ff6699;
+        color: white;
+    }
+    #noBtn {
+        background-color: #ccc;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="question">Do you love me? ❤️</h1>
+    <p id="smallText">I am all yours ❤️</p>
+    <div class="btn-group">
+        <button id="yesBtn" onclick="sayYes()">Yes</button>
+        <button id="noBtn" onclick="sayNo()">No</button>
+    </div>
+</div>
+
+<script>
+    let step = 0;
+
+    function sayNo() {
+        step++;
+        const question = document.getElementById("question");
+        const smallText = document.getElementById("smallText");
+        const noBtn = document.getElementById("noBtn");
+
+        if (step === 1) {
+            question.textContent = "Please think again 🥺";
+            smallText.textContent = "I am not that bad 😭";
+        } else if (step === 2) {
+            question.textContent = "EK AUR BAAR SOCH LO  ! 🤔";
+            smallText.textContent = "Give me a chance ❤️";
+        } else if (step === 3) {
+            question.textContent = "BABY MAAN JAO NA ! KITNA BHAV KHAO GI 😭";
+            smallText.textContent = "You can't press No now 😏";
+            
+            // Make "No" button run away
+            noBtn.onmouseover = () => {
+                noBtn.style.position = "absolute";
+                noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+                noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+            };
+        }
+    }
+
+    function sayYes() {
+        document.querySelector(".container").innerHTML = `
+            <h1>I knew you really love me ❤️😍</h1>
+            <p>Now I am the happiest person! 🥰</p>
+        `;
+    }
+</script>
+
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A Special Message for You</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fceabb, #f8b500);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            color: #333;
+        }
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        .slide {
+            display: none;
+            padding: 40px 30px;
+            text-align: center;
+            min-height: 350px;
+            animation: fadeIn 1s ease forwards;
+        }
+        .slide.active {
+            display: block;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #f76c6c;
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px 30px 30px;
+        }
+        button {
+            background: #f76c6c;
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(247,108,108,0.5);
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #d94a4a;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        /* Heart animation */
+        .heart {
+            font-size: 4em;
+            color: #f76c6c;
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1em;
+            }
+            button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="slide active">
+            <div class="heart">❤️</div>
+            <h1>Hello Beautiful!</h1>
+            <p>I just wanted to take a moment to tell you how amazing you are.</p>
+        </div>
+        <div class="slide">
+            <div class="heart">💫</div>
+            <h1>Your Smile</h1>
+            <p>Your smile lights up even the darkest days and makes everything better.</p>
+        </div>
+        <div class="slide">
+            <div class="heart">🌹</div>
+            <h1>You're Special</h1>
+            <p>Every moment with you feels like a beautiful dream I never want to wake up from.</p>
+        </div>
+        <div class="slide">
+            <div class="heart">✨</div>
+            <h1>Thank You</h1>
+            <p>Thank you for being you — kind, wonderful, and truly unforgettable.</p>
+        </div>
+        <div class="slide">
+            <div class="heart">💖</div>
+            <h1>Will You Be Mine?</h1>
+            <p>I'd love to get to know you better and make many happy memories together.</p>
+        </div>
+
+        <div class="nav-buttons">
+            <button id="prevBtn">Previous</button>
+            <button id="nextBtn">Next</button>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            showSlide(currentIndex);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        });
+
+        // Optional: Auto slide every 8 seconds
+        // setInterval(() => {
+        //     nextBtn.click();
+        // }, 8000);
+    </script>
+</body>
+</html>
+
+ -->
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hey There, Beautiful! 🌟</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            margin: 0;
+            padding: 0;
+            color: #3a1c71;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            max-width: 600px;
+            width: 90%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(58, 28, 113, 0.3);
+            overflow: hidden;
+            position: relative;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .slide {
+            display: none;
+            animation: fadeIn 1s ease forwards;
+        }
+        .slide.active {
+            display: block;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #d6336c;
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: #5a2a6f;
+        }
+        .emoji {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            background: #d6336c;
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(214, 51, 108, 0.5);
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #a82a53;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1em;
+            }
+            button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="slide active">
+            <div class="emoji">👋😊</div>
+            <h1>Hey there!</h1>
+            <p>I know this might be a little unexpected, but I just had to say hi.</p>
+        </div>
+        <div class="slide">
+            <div class="emoji">✨💫</div>
+            <h1>You caught my eye</h1>
+            <p>And I can’t stop thinking about how amazing you seem.</p>
+        </div>
+        <div class="slide">
+            <div class="emoji">🌹😉</div>
+            <h1>So, here I am</h1>
+            <p>Trying to find the courage to get to know you better.</p>
+        </div>
+        <div class="slide">
+            <div class="emoji">💌💖</div>
+            <h1>Would you like to chat?</h1>
+            <p>Because I’d love to hear your story and share a few laughs.</p>
+        </div>
+        <div class="slide">
+            <div class="emoji">😊🌟</div>
+            <h1>Looking forward to it!</h1>
+            <p>Hope this made you smile — because you definitely made me smile today.</p>
+        </div>
+
+        <div class="nav-buttons">
+            <button id="prevBtn">Previous</button>
+            <button id="nextBtn">Next</button>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            showSlide(currentIndex);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        });
+    </script>
+</body>
+</html>
